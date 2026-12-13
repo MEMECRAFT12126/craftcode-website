@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="CraftCode">
+  <title>CraftCode</title>
+  <rect width="128" height="128" rx="30" fill="#f4a15b" />
+  <path d="M46 43 28 64l18 21" fill="none" stroke="#181714" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M69 85h19" fill="none" stroke="#181714" stroke-width="9" stroke-linecap="round" />
+  <path d="M85 24c1.6 6.5 5.3 10.2 11.8 11.8-6.5 1.6-10.2 5.3-11.8 11.8-1.6-6.5-5.3-10.2-11.8-11.8 6.5-1.6 10.2-5.3 11.8-11.8Z" fill="#181714" />
+</svg>

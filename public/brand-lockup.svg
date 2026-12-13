@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="128" viewBox="0 0 512 128" role="img" aria-label="CraftCode">
+  <title>CraftCode</title>
+  <rect width="128" height="128" rx="30" fill="#f4a15b" />
+  <path d="M46 43 28 64l18 21" fill="none" stroke="#181714" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M69 85h19" fill="none" stroke="#181714" stroke-width="9" stroke-linecap="round" />
+  <path d="M85 24c1.6 6.5 5.3 10.2 11.8 11.8-6.5 1.6-10.2 5.3-11.8 11.8-1.6-6.5-5.3-10.2-11.8-11.8 6.5-1.6 10.2-5.3 11.8-11.8Z" fill="#181714" />
+  <text x="168" y="84" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="72" font-weight="800" letter-spacing="-0.03em">
+    <tspan fill="#ffffff">Craft</tspan><tspan fill="#f4a15b">Code</tspan>
+  </text>
+</svg>

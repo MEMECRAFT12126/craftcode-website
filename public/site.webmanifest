@@ -1,0 +1,14 @@
+{
+  "name": "CraftCode",
+  "short_name": "CraftCode",
+  "description": "Tu espacio de trabajo para crear software con agentes de IA.",
+  "lang": "es",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07151a",
+  "theme_color": "#f4a15b",
+  "icons": [
+    { "src": "/brand.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/brand-lockup.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

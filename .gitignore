@@ -1,0 +1,6 @@
+node_modules/
+dist/
+public/downloads/CraftCode-win-x64.exe
+public/downloads/CraftCode-win-x64-portable.zip
+public/downloads/available.json
+.DS_Store

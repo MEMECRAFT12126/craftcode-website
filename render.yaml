@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: craftcode-website
+    runtime: static
+    buildCommand: npm ci --no-audit --no-fund --workspaces=false && npm run build
+    staticPublishPath: dist
+    pullRequestPreviewsEnabled: true
+    envVars:
+      - key: NODE_VERSION
+        value: 24.20.0
+      - key: CRAFTCODE_DOWNLOAD_URL
+        value: ""
+      - key: CRAFTCODE_PORTABLE_URL
+        value: ""
+      - key: CRAFTCODE_PUBLIC_DOWNLOAD_URL
+        value: "https://github.com/MEMECRAFT12126/CraftCode/releases/download/craftcode-auto/craftcode-desktop-win-x64.exe"
+      - key: CRAFTCODE_PUBLIC_PORTABLE_URL
+        value: "https://github.com/MEMECRAFT12126/CraftCode/releases/download/craftcode-auto/craftcode-desktop-win-x64-portable.zip"

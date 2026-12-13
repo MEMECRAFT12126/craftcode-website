@@ -1,0 +1,15 @@
+{
+  "name": "craftcode-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Landing pública de CraftCode para descargas y documentación básica.",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/prepare-download.mjs && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.2.4"
+  }
+}
