@@ -35,7 +35,7 @@ function disableInstaller() {
   installerButton.setAttribute("aria-disabled", "true")
   installerButton.removeAttribute("download")
   installerButton.href = "#descargar"
-  status.textContent = "La descarga no está disponible en este deploy privado."
+  status.textContent = "La descarga no está disponible en este momento."
 }
 
 function hidePortable() {
@@ -85,9 +85,9 @@ async function prepareDownload() {
       showChecksum("Portable", data.portableSha256)
     }
 
-    if (data.available && data.portableAvailable) status.textContent = "Descarga privada · Instalador y versión portable listos"
-    else if (data.available) status.textContent = "Descarga privada · Instalador listo"
-    else if (data.portableAvailable) status.textContent = "Descarga privada · Versión portable lista"
+    if (data.available && data.portableAvailable) status.textContent = "Descarga · Instalador y versión portable listos"
+    else if (data.available) status.textContent = "Descarga · Instalador listo"
+    else if (data.portableAvailable) status.textContent = "Descarga · Versión portable lista"
   } catch {
     disableInstaller()
     hidePortable()
