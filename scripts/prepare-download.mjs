@@ -38,8 +38,13 @@ async function sha256(file) {
 
 const hasInstaller = existsSync(installer)
 const hasPortable = existsSync(portable)
-const publicInstallerUrl = process.env.CRAFTCODE_PUBLIC_DOWNLOAD_URL || undefined
-const publicPortableUrl = process.env.CRAFTCODE_PUBLIC_PORTABLE_URL || undefined
+const RELEASE_BASE = "https://github.com/MEMECRAFT12126/CraftCode/releases/download/craftcode-auto"
+// A public URL is required so the download buttons resolve; env vars override, the GitHub
+// release is the default because the installers are published there.
+const publicInstallerUrl =
+  process.env.CRAFTCODE_PUBLIC_DOWNLOAD_URL || `${RELEASE_BASE}/craftcode-desktop-win-x64.exe`
+const publicPortableUrl =
+  process.env.CRAFTCODE_PUBLIC_PORTABLE_URL || `${RELEASE_BASE}/craftcode-desktop-win-x64-portable.zip`
 
 const manifest = {
   available: hasInstaller || !!publicInstallerUrl,
