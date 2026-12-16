@@ -1,9 +1,9 @@
 services:
   - type: web
     name: craftcode-website
-    runtime: static
+    runtime: node
     buildCommand: npm ci --no-audit --no-fund --workspaces=false && npm run build
-    staticPublishPath: dist
+    startCommand: node server.mjs
     pullRequestPreviewsEnabled: true
     envVars:
       - key: NODE_VERSION
@@ -16,3 +16,18 @@ services:
         value: "https://github.com/MEMECRAFT12126/CraftCode/releases/download/craftcode-auto/craftcode-desktop-win-x64.exe"
       - key: CRAFTCODE_PUBLIC_PORTABLE_URL
         value: "https://github.com/MEMECRAFT12126/CraftCode/releases/download/craftcode-auto/craftcode-desktop-win-x64-portable.zip"
+      # Discord verification. Fill these in the Render dashboard (they are secrets):
+      # DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, DISCORD_BOT_TOKEN,
+      # DISCORD_GUILD_ID and DISCORD_VERIFIED_ROLE_ID.
+      - key: DISCORD_CLIENT_SECRET
+        sync: false
+      - key: DISCORD_BOT_TOKEN
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        value: "1582052031005204603"
+      - key: DISCORD_GUILD_ID
+        value: "1582045372056997930"
+      - key: DISCORD_VERIFIED_ROLE_ID
+        value: "1582603481397723216"
+      - key: DISCORD_REDIRECT_URI
+        value: "https://craftcode-website.onrender.com/"
