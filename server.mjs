@@ -14,13 +14,18 @@ import { fileURLToPath } from "node:url"
 const here = fileURLToPath(new URL(".", import.meta.url))
 const dist = path.join(here, "dist")
 
-const CLIENT_ID = process.env.DISCORD_CLIENT_ID
-const CLIENT_SECRET = process.env.DISCORD_CLIENT_SECRET
-const BOT_TOKEN = process.env.DISCORD_BOT_TOKEN
-const GUILD_ID = process.env.DISCORD_GUILD_ID
-const VERIFIED_ROLE_ID = process.env.DISCORD_VERIFIED_ROLE_ID
+// Non-secret values carry a default so the service works even when Render did not
+// apply render.yaml (a service created by hand, not from the blueprint). They are all
+// public identifiers: they travel in the authorize URL and in the guild's role list.
+const CLIENT_ID = process.env.DISCORD_CLIENT_ID ?? "1582052031005204603"
+const GUILD_ID = process.env.DISCORD_GUILD_ID ?? "1582045372056997930"
+const VERIFIED_ROLE_ID = process.env.DISCORD_VERIFIED_ROLE_ID ?? "1582603481397723216"
 const REDIRECT_URI =
   process.env.DISCORD_REDIRECT_URI ?? "https://craftcode-website.onrender.com/"
+// These two are secrets and never defaulted: without them verification stays off
+// instead of running with a half-configured account.
+const CLIENT_SECRET = process.env.DISCORD_CLIENT_SECRET
+const BOT_TOKEN = process.env.DISCORD_BOT_TOKEN
 const STATE_COOKIE = "cc_verify_state"
 const STATE_MAX_AGE = 600
 
