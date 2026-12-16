@@ -295,9 +295,10 @@ const server = createServer(async (request, response) => {
     return
   }
 
-  if (url.pathname === "/admin" && url.searchParams.has("code")) {
-    // The OAuth callback lands here; after exchanging it the username decides access.
-    const code = url.searchParams.get("code")
+  // Discord always redirects to the root URL, so both the verification and the admin
+// login land on `/?code=...`. The state tells them apart: an admin login registered
+// its state in adminSessions at /admin/login.
+async function handleAdminCallback(code, response) {
     const token = await fetch("https://discord.com/api/oauth2/token", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -339,7 +340,6 @@ const server = createServer(async (request, response) => {
       "set-cookie": adminCookie(session),
     })
     response.end()
-    return
   }
 
   if (url.pathname === "/admin/api/keys") {
@@ -465,6 +465,11 @@ document.getElementById("f").addEventListener("submit", async (event) => {
   }
 
   if (url.pathname === "/" && url.searchParams.has("code")) {
+    // An admin login registered its state at /admin/login; verification uses its own cookie.
+    if (adminSessions.has(url.searchParams.get("state"))) {
+      await handleAdminCallback(url.searchParams.get("code"), response)
+      return
+    }
     const result = handleVerify(url, request.headers)
     if (!result.pending) {
       response.writeHead(result.status, result.headers)
