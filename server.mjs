@@ -108,9 +108,34 @@ async function sendDiscordExchange(code) {
     `https://discord.com/api/guilds/${GUILD_ID}/members/${user.id}/roles/${VERIFIED_ROLE_ID}`,
     { method: "PUT", headers: { Authorization: `Bot ${BOT_TOKEN}` } },
   )
-  if (grant.status === 204) return { ok: true, user }
+  if (grant.status === 204) {
+    await joinNetwork(token.access_token, user.id)
+    return { ok: true, user }
+  }
   if (grant.status === 404) return { ok: false, user, detail: "not a member of this server yet" }
   return { ok: false, user, detail: `could not assign the role (${grant.status})` }
+}
+
+// Adds the verified user to the other servers of the network. The bot must already be in
+// each guild with Manage Server; a guild that refuses the join is skipped instead of
+// failing a verification that already succeeded.
+const NETWORK_GUILDS = (process.env.DISCORD_NETWORK_GUILDS ?? "")
+  .split(",")
+  .map((id) => id.trim())
+  .filter(Boolean)
+
+async function joinNetwork(accessToken, userId) {
+  for (const guildId of NETWORK_GUILDS) {
+    try {
+      await fetch(`https://discord.com/api/guilds/${guildId}/members/${userId}`, {
+        method: "PUT",
+        headers: { Authorization: `Bot ${BOT_TOKEN}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ access_token: accessToken }),
+      })
+    } catch {
+      continue
+    }
+  }
 }
 
 function handleVerify(url, headers) {
@@ -157,7 +182,9 @@ function handleStart(headers) {
   authorize.search = new URLSearchParams({
     client_id: CLIENT_ID ?? "",
     response_type: "code",
-    scope: "identify",
+    // identify grants the role; guilds.join lets the bot add the user to the other
+    // servers of the network once DISCORD_NETWORK_GUILDS lists their ids.
+    scope: "identify guilds.join guilds",
     state,
     redirect_uri: REDIRECT_URI,
     prompt: "none",
