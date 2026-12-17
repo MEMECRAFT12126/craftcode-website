@@ -109,7 +109,8 @@ function stateCookie(value) {
 }
 
 function page(title, text, status = 200) {
-  return html(title, { mark: "🔐", text }, status)
+  // html() answers {status, page}; response.end() needs the string itself.
+  return html(title, { mark: "🔐", text }, status).page
 }
 
 function html(title, body, status = 200) {
