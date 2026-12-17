@@ -648,8 +648,39 @@ async function handleAdminCallback(code, response) {
     }).catch(() => null)
 
     if (!token || !token.ok) {
+      // Discord answers invalid_client when the credentials are wrong (the secret is
+      // missing or stale in Render) and invalid_grant when only the code is bad (expired,
+      // already used, or a stale URL from history). They need different fixes, so the
+      // server says which one instead of a single generic message.
+      const detail = token ? await token.text().catch(() => "") : "no response"
+      const kind = detail.includes("invalid_client")
+        ? "credentials"
+        : detail.includes("invalid_grant") || detail.includes("invalid")
+        ? "code"
+        : "unknown"
+      console.log("admin oauth failed:", token ? token.status : "network", detail.slice(0, 200))
+
+      const messages = {
+        credentials: {
+          title: "El secreto de la aplicación no es válido",
+          text:
+            "Render tiene un DISCORD_CLIENT_SECRET incorrecto o vacío. " +
+            "Genera uno nuevo en el Developer Portal (OAuth2 → Reset Secret) y pégalo en Render.",
+        },
+        code: {
+          title: "El enlace ya no sirve",
+          text:
+            "Ese código de Discord ya expiró o ya se usó (los códigos son de un solo uso). " +
+            "Vuelve a /craftauth y pulsa Iniciar sesión otra vez; no recargues una URL antigua.",
+        },
+        unknown: {
+          title: "No se pudo iniciar sesión",
+          text: "Error inesperado al canjear el código con Discord. Inténtalo de nuevo.",
+        },
+      }
+      const { title, text } = messages[kind]
       response.writeHead(400, { "content-type": "text/html; charset=utf-8" })
-      response.end(page("No se pudo iniciar sesión", "El código de Discord no es válido.", 400))
+      response.end(page(title, text, 400))
       return
     }
     const access = await token.json()
