@@ -46,13 +46,19 @@ const publicInstallerUrl =
 const publicPortableUrl =
   process.env.CRAFTCODE_PUBLIC_PORTABLE_URL || `${RELEASE_BASE}/craftcode-desktop-win-x64-portable.zip`
 
+// The artifacts live in the GitHub release, so a Render build normally has nothing local to
+// hash. Allow the release's published hash to be supplied instead of downloading 600 MB on
+// every deploy just to compute it.
+const installerSha = process.env.CRAFTCODE_DOWNLOAD_SHA256
+const portableSha = process.env.CRAFTCODE_PORTABLE_SHA256
+
 const manifest = {
   available: hasInstaller || !!publicInstallerUrl,
   url: publicInstallerUrl ?? (hasInstaller ? "/downloads/CraftCode-win-x64.exe" : undefined),
   portableAvailable: hasPortable || !!publicPortableUrl,
   portableUrl: publicPortableUrl ?? (hasPortable ? "/downloads/CraftCode-win-x64-portable.zip" : undefined),
-  installerSha256: hasInstaller ? await sha256(installer) : undefined,
-  portableSha256: hasPortable ? await sha256(portable) : undefined,
+  installerSha256: hasInstaller ? await sha256(installer) : installerSha || undefined,
+  portableSha256: hasPortable ? await sha256(portable) : portableSha || undefined,
 }
 
 await writeFile(path.join(downloads, "available.json"), `${JSON.stringify(manifest, null, 2)}\n`)

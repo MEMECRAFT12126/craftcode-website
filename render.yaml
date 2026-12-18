@@ -16,6 +16,12 @@ services:
         value: "https://github.com/MEMECRAFT12126/CraftCode/releases/download/craftcode-auto/craftcode-desktop-win-x64.exe"
       - key: CRAFTCODE_PUBLIC_PORTABLE_URL
         value: "https://github.com/MEMECRAFT12126/CraftCode/releases/download/craftcode-auto/craftcode-desktop-win-x64-portable.zip"
+      # SHA-256 of the artifacts in the craftcode-auto release, so the site can publish an
+      # integrity hash without downloading them on every deploy. Update when the release does.
+      - key: CRAFTCODE_DOWNLOAD_SHA256
+        value: "8c3dee46bbb2b39dc228b3f51fbf222abc5d3ad62a313dd94e7d697cc91ad2b2"
+      - key: CRAFTCODE_PORTABLE_SHA256
+        value: "2f4966ced8ffe53c0ed673d5806525838395960d57051e839079778116f816fe"
       # Discord verification. Fill these in the Render dashboard (they are secrets):
       # DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET, DISCORD_BOT_TOKEN,
       # DISCORD_GUILD_ID and DISCORD_VERIFIED_ROLE_ID.
