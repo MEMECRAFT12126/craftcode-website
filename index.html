@@ -27,6 +27,7 @@
       <nav id="main-nav" aria-label="Navegación principal">
         <a href="#caracteristicas">Características</a>
         <a href="#como-funciona">Cómo funciona</a>
+        <a href="#mobile">Conectar</a>
         <a href="#descargar">Descargar</a>
         <a href="#faq">Preguntas</a>
         <a href="https://discord.gg/sSuHU6wWQ7" target="_blank" rel="noopener noreferrer">Discord</a>
@@ -125,6 +126,42 @@
           <li><span class="step-number">02</span><div><h3>Explica qué necesitas</h3><p>Escribe una petición concreta en lenguaje natural. El agente revisa archivos, propone cambios y te deja decidir.</p></div></li>
           <li><span class="step-number">03</span><div><h3>Prueba y entrega</h3><p>Ejecuta comandos en tu entorno, revisa los resultados y conserva únicamente lo que funciona.</p></div></li>
         </ol>
+      </section>
+
+      <section class="section-shell section mobile-section" id="mobile">
+        <div class="section-heading">
+          <p class="eyebrow">Conecta con CraftCode</p>
+          <h2>Controla tus sesiones desde web o móvil.</h2>
+          <p>Empareja la web o OpenCode Mobile con CraftCode. Tus sesiones y modelos siguen ejecutándose en tu propia PC.</p>
+        </div>
+        <div class="mobile-grid">
+          <div class="mobile-info">
+            <h3>Empareja la web o tu teléfono</h3>
+            <ol>
+              <li><strong>En tu PC:</strong> abre una terminal y ejecuta <code>opencode pair --remote</code>. Acepta el aviso de acceso remoto si es la primera vez.</li>
+              <li><strong>Desde un navegador:</strong> abre el enlace que imprime la terminal para entrar a la interfaz web de tu CraftCode.</li>
+              <li><strong>Desde el móvil:</strong> instala OpenCode Mobile y escanea el QR o pega el mismo enlace.</li>
+            </ol>
+            <p class="mobile-expiry">El QR y el enlace son de un solo uso y caducan en 5 minutos. Después de emparejar, la credencial móvil dura hasta 30 días y sigue siendo válida tras reiniciar el gateway; el teléfono puede reconectarse sin volver a emparejar.</p>
+            <div class="mobile-notice" role="note">
+              <strong>Tu PC debe permanecer encendida y con el gateway activo para que funcionen los modelos.</strong>
+              <p>Si la apagas, la app abre pero los modelos no responden. No es un servidor en la nube: es un mando a distancia de tu propia máquina.</p>
+            </div>
+            <div class="mobile-supervisors">
+              <h3>¿Necesitas mantenerlo activo?</h3>
+              <p>Configura un supervisor para iniciar el gateway al iniciar sesión y volver a levantarlo si se cae. Puedes usar el Programador de tareas o NSSM en Windows, y systemd, PM2 o Docker en Linux/macOS.</p>
+              <p><a href="https://github.com/MEMECRAFT12126/CraftCode/tree/mobile-gateway/scripts/windows" target="_blank" rel="noopener noreferrer">Scripts de supervisión para Windows <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </div>
+          <div class="mobile-downloads">
+            <h3>Descarga OpenCode Mobile</h3>
+            <p>La app oficial de OpenCode para controlar sesiones de escritorio.</p>
+            <div class="store-links">
+              <a class="button button-quiet mobile-store-button" href="https://apps.apple.com/us/app/opencode/id6788226734" target="_blank" rel="noopener noreferrer">Descargar en App Store <span aria-hidden="true">↗</span></a>
+              <a class="button button-quiet mobile-store-button" href="https://play.google.com/store/apps/details?id=ai.opencode.mobilecode" target="_blank" rel="noopener noreferrer">Disponible en Google Play <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="section-shell section download-section" id="descargar">
