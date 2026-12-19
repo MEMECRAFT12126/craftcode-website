@@ -43,12 +43,12 @@
         <div class="section-heading">
           <p class="eyebrow">Tu cuenta CraftCode</p>
           <h2>Administra tus PCs.</h2>
-          <p>Inicia sesión con tu Discord verificado y vincula los equipos donde ejecutas CraftCode.</p>
+          <p>Regístrate o inicia sesión desde esta web con tu Discord verificado y vincula los equipos donde ejecutas CraftCode.</p>
         </div>
         <p id="account-status" class="account-status" role="status" aria-live="polite">Comprobando la cuenta…</p>
         <div id="account-signed-out" class="account-card" hidden>
           <h3>Inicia sesión para continuar</h3>
-          <p>Debes pertenecer al Discord oficial de CraftCode y tener el rol Verificado asignado por el bot.</p>
+          <p>Regístrate o inicia sesión aquí con tu Discord. Debes pertenecer al servidor oficial de CraftCode y tener el rol Verificado del bot.</p>
           <a class="button button-primary" href="/account/login">Continuar con Discord <span aria-hidden="true">↗</span></a>
         </div>
         <div id="account-signed-in" hidden>
@@ -88,7 +88,7 @@
         <p id="chatsesion-status" class="account-status" role="status" aria-live="polite">Comprobando la cuenta…</p>
         <div id="chatsesion-signed-out" class="account-card" hidden>
           <h3>Inicia sesión con Discord</h3>
-          <p>Solo las cuentas con el rol Verificado del Discord de CraftCode pueden consultar sus sesiones.</p>
+          <p>Regístrate o inicia sesión desde esta web con tu Discord verificado para consultar tus sesiones. No necesitas instalar otra app.</p>
           <a class="button button-primary" href="/account/login?next=/chatsesion">Continuar con Discord <span aria-hidden="true">↗</span></a>
         </div>
         <div id="chatsesion-signed-in" hidden>
@@ -198,35 +198,27 @@
 
       <section class="section-shell section mobile-section" id="mobile">
         <div class="section-heading">
-          <p class="eyebrow">Conecta con CraftCode</p>
-          <h2>Controla tus sesiones desde web o móvil.</h2>
-          <p>Empareja la web o OpenCode Mobile con CraftCode. Tus sesiones y modelos siguen ejecutándose en tu propia PC.</p>
+          <p class="eyebrow">CraftCode en tu móvil</p>
+          <h2>Tus sesiones, desde la web de CraftCode.</h2>
+          <p>Regístrate e inicia sesión aquí mismo. No necesitas instalar ninguna aplicación para consultar tus chats.</p>
         </div>
         <div class="mobile-grid">
           <div class="mobile-info">
-            <h3>Empareja la web o tu teléfono</h3>
+            <h3>Conéctate desde el navegador de tu teléfono</h3>
             <ol>
-              <li><strong>En tu PC:</strong> abre una terminal y ejecuta <code>opencode pair --remote</code>. Acepta el aviso de acceso remoto si es la primera vez.</li>
-              <li><strong>Desde un navegador:</strong> abre el enlace que imprime la terminal para entrar a la interfaz web de tu CraftCode.</li>
-              <li><strong>Desde el móvil:</strong> instala OpenCode Mobile y escanea el QR o pega el mismo enlace.</li>
+              <li><strong>En tu PC:</strong> abre CraftCode, entra a la terminal integrada y ejecuta el comando de conexión <code>opencode pair --remote</code>. Acepta el aviso de acceso remoto si aparece.</li>
+              <li><strong>En esta web:</strong> desde el navegador de tu móvil, regístrate o inicia sesión con tu Discord verificado y abre <strong>Mi cuenta</strong>.</li>
+              <li><strong>Vincula tu PC:</strong> pega en Mi cuenta el enlace de un solo uso que generó CraftCode. Luego abre <strong>Chats/Sesiones</strong> para consultar tus conversaciones.</li>
             </ol>
-            <p class="mobile-expiry">El QR y el enlace son de un solo uso y caducan en 5 minutos. Después de emparejar, la credencial móvil dura hasta 30 días y sigue siendo válida tras reiniciar el gateway; el teléfono puede reconectarse sin volver a emparejar.</p>
+            <p class="mobile-expiry">El enlace de emparejamiento es de un solo uso y caduca en 5 minutos. La web guarda la credencial cifrada para mantener el vínculo hasta que desvincules la PC.</p>
             <div class="mobile-notice" role="note">
-              <strong>Tu PC debe permanecer encendida y con el gateway activo para que funcionen los modelos.</strong>
-              <p>Si la apagas, la app abre pero los modelos no responden. No es un servidor en la nube: es un mando a distancia de tu propia máquina.</p>
+              <strong>Tu PC debe permanecer encendida y con CraftCode activo para que aparezcan tus sesiones.</strong>
+              <p>Tus sesiones y modelos siguen ejecutándose en tu propia PC; la web de CraftCode te permite consultarlos desde el teléfono.</p>
             </div>
             <div class="mobile-supervisors">
               <h3>¿Necesitas mantenerlo activo?</h3>
-              <p>Configura un supervisor para iniciar el gateway al iniciar sesión y volver a levantarlo si se cae. Puedes usar el Programador de tareas o NSSM en Windows, y systemd, PM2 o Docker en Linux/macOS.</p>
+              <p>Configura un supervisor para iniciar CraftCode al iniciar sesión y volver a levantarlo si se cae. Puedes usar el Programador de tareas o NSSM en Windows, y systemd, PM2 o Docker en Linux/macOS.</p>
               <p><a href="https://github.com/MEMECRAFT12126/CraftCode/tree/mobile-gateway/scripts/windows" target="_blank" rel="noopener noreferrer">Scripts de supervisión para Windows <span aria-hidden="true">↗</span></a></p>
-            </div>
-          </div>
-          <div class="mobile-downloads">
-            <h3>Descarga OpenCode Mobile</h3>
-            <p>La app oficial de OpenCode para controlar sesiones de escritorio.</p>
-            <div class="store-links">
-              <a class="button button-quiet mobile-store-button" href="https://apps.apple.com/us/app/opencode/id6788226734" target="_blank" rel="noopener noreferrer">Descargar en App Store <span aria-hidden="true">↗</span></a>
-              <a class="button button-quiet mobile-store-button" href="https://play.google.com/store/apps/details?id=ai.opencode.mobilecode" target="_blank" rel="noopener noreferrer">Disponible en Google Play <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
