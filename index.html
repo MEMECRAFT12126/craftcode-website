@@ -28,13 +28,13 @@
         <a href="/#caracteristicas">Características</a>
         <a href="/#como-funciona">Cómo funciona</a>
         <a href="/#mobile">Conectar</a>
-        <a id="account-nav" href="/account" hidden>Mi cuenta</a>
+        <a id="account-nav" href="/account">Mi cuenta</a>
         <a id="chatsesion-nav" href="/chatsesion" hidden>Chats/Sesiones</a>
         <a href="/#descargar">Descargar</a>
         <a href="#faq">Preguntas</a>
         <a href="https://discord.gg/sSuHU6wWQ7" target="_blank" rel="noopener noreferrer">Discord</a>
       </nav>
-      <a id="account-cta" class="header-cta" href="/account" hidden>Mi cuenta <span aria-hidden="true">↗</span></a>
+      <a class="header-cta" href="/account">Crear cuenta <span aria-hidden="true">↗</span></a>
       <a class="header-cta" href="/#descargar">Descargar <span aria-hidden="true">↗</span></a>
     </header>
 
@@ -42,14 +42,14 @@
       <section class="section-shell section account-section" id="account-page" hidden>
         <div class="section-heading">
           <p class="eyebrow">Tu cuenta CraftCode</p>
-          <h2>Administra tus PCs.</h2>
-          <p>Regístrate o inicia sesión desde esta web con tu Discord verificado y vincula los equipos donde ejecutas CraftCode.</p>
+          <h2>Crea tu cuenta CraftCode.</h2>
+          <p>Regístrate o inicia sesión desde esta web con tu Discord verificado; la primera vez se crea tu cuenta aquí mismo.</p>
         </div>
         <p id="account-status" class="account-status" role="status" aria-live="polite">Comprobando la cuenta…</p>
         <div id="account-signed-out" class="account-card" hidden>
-          <h3>Inicia sesión para continuar</h3>
-          <p>Regístrate o inicia sesión aquí con tu Discord. Debes pertenecer al servidor oficial de CraftCode y tener el rol Verificado del bot.</p>
-          <a class="button button-primary" href="/account/login">Continuar con Discord <span aria-hidden="true">↗</span></a>
+          <h3>Regístrate o inicia sesión</h3>
+          <p>La primera vez se crea tu cuenta en esta web. Usa el Discord oficial de CraftCode y completa la verificación del bot.</p>
+          <a id="account-login" class="button button-primary" href="/account/login" hidden>Continuar con Discord <span aria-hidden="true">↗</span></a>
         </div>
         <div id="account-signed-in" hidden>
           <div class="account-user account-card">
@@ -89,7 +89,7 @@
         <div id="chatsesion-signed-out" class="account-card" hidden>
           <h3>Inicia sesión con Discord</h3>
           <p>Regístrate o inicia sesión desde esta web con tu Discord verificado para consultar tus sesiones. No necesitas instalar otra app.</p>
-          <a class="button button-primary" href="/account/login?next=/chatsesion">Continuar con Discord <span aria-hidden="true">↗</span></a>
+          <a id="chatsesion-login" class="button button-primary" href="/account/login?next=/chatsesion" hidden>Continuar con Discord <span aria-hidden="true">↗</span></a>
         </div>
         <div id="chatsesion-signed-in" hidden>
           <div class="account-user account-card">

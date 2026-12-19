@@ -99,9 +99,7 @@ preventDisabled(portableButton)
 
 const accountPage = location.pathname === "/account" || location.pathname === "/account/"
 const chatsesionPage = location.pathname === "/chatsesion" || location.pathname === "/chatsesion/"
-const accountNav = document.querySelector("#account-nav")
 const chatsesionNav = document.querySelector("#chatsesion-nav")
-const accountCTA = document.querySelector("#account-cta")
 const accountStatus = document.querySelector("#account-status")
 const chatsesionStatus = document.querySelector("#chatsesion-status")
 const currentStatus = chatsesionPage ? chatsesionStatus : accountStatus
@@ -153,10 +151,7 @@ async function showAccountNavigation() {
   const response = await fetch("/api/account/status", { cache: "no-store" }).catch(() => null)
   if (!response?.ok) return
   const data = await response.json().catch(() => ({}))
-  if (!data.enabled) return
-  if (accountNav) accountNav.hidden = false
-  if (chatsesionNav) chatsesionNav.hidden = false
-  if (accountCTA) accountCTA.hidden = false
+  if (data.enabled && chatsesionNav) chatsesionNav.hidden = false
 }
 
 function formatDate(value) {
@@ -294,14 +289,17 @@ async function loadAccount() {
   setAccountStatus(currentStatus, chatsesionPage ? "Cargando sesiones…" : "Cargando PCs vinculadas…")
   const signedOut = chatsesionPage ? chatsesionSignedOut : accountSignedOut
   const signedIn = chatsesionPage ? chatsesionSignedIn : accountSignedIn
+  const login = document.querySelector(chatsesionPage ? "#chatsesion-login" : "#account-login")
   try {
     const availability = await accountRequest("/api/account/status", { cache: "no-store" })
     if (!availability.enabled) {
-      signedOut.hidden = true
+      signedOut.hidden = false
       signedIn.hidden = true
-      setAccountStatus(currentStatus, "El panel de cuentas aún no está configurado.", true)
+      login.hidden = true
+      setAccountStatus(currentStatus, "El registro web todavía no está activado. El servicio de cuentas está pendiente de configuración.", true)
       return
     }
+    login.hidden = false
     const result = await accountRequest("/api/account", { cache: "no-store" })
     if (!result.user) {
       signedOut.hidden = false
