@@ -1,6 +1,12 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { createAccountService, decryptSecret, encryptSecret, parsePairingLink } from "./account.mjs"
+import { createAccountService, decryptSecret, encryptSecret, hasVerifiedRole, parsePairingLink } from "./account.mjs"
+
+test("only Discord members with CraftCode's verification role can use the account", () => {
+  assert.equal(hasVerifiedRole({ roles: ["verified", "member"] }, "verified"), true)
+  assert.equal(hasVerifiedRole({ roles: ["member"] }, "verified"), false)
+  assert.equal(hasVerifiedRole({}, "verified"), false)
+})
 
 test("pairing links accept only HTTPS OpenCode tunnel links", () => {
   assert.deepEqual(parsePairingLink("https://pc.opencode.ai/auth/connect/one_time-code_123"), {

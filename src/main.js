@@ -98,13 +98,21 @@ preventDisabled(installerButton)
 preventDisabled(portableButton)
 
 const accountPage = location.pathname === "/account" || location.pathname === "/account/"
+const chatsesionPage = location.pathname === "/chatsesion" || location.pathname === "/chatsesion/"
 const accountNav = document.querySelector("#account-nav")
+const chatsesionNav = document.querySelector("#chatsesion-nav")
 const accountCTA = document.querySelector("#account-cta")
 const accountStatus = document.querySelector("#account-status")
+const chatsesionStatus = document.querySelector("#chatsesion-status")
+const currentStatus = chatsesionPage ? chatsesionStatus : accountStatus
 const accountSignedOut = document.querySelector("#account-signed-out")
 const accountSignedIn = document.querySelector("#account-signed-in")
+const chatsesionSignedOut = document.querySelector("#chatsesion-signed-out")
+const chatsesionSignedIn = document.querySelector("#chatsesion-signed-in")
 const accountUserName = document.querySelector("#account-user-name")
+const chatsesionUserName = document.querySelector("#chatsesion-user-name")
 const machineList = document.querySelector("#machine-list")
+const chatsesionMachineList = document.querySelector("#chatsesion-machine-list")
 const machineForm = document.querySelector("#machine-form")
 const machineFormStatus = document.querySelector("#machine-form-status")
 
@@ -114,6 +122,8 @@ function accountMessage(error) {
     login_expired: "El inicio de sesión venció. Inténtalo otra vez.",
     login_cancelled: "Cancelaste el inicio de sesión con Discord.",
     login_failed: "Discord no pudo completar el inicio de sesión. Inténtalo otra vez.",
+    discord_verification_required: "Únete al Discord oficial de CraftCode y completa la verificación con el bot para acceder.",
+    discord_verification_unavailable: "No se pudo comprobar tu rol de Discord. Inténtalo otra vez más tarde.",
     account_database_unavailable: "No se pudo conectar con la base de datos. Inténtalo más tarde.",
     login_required: "Tu sesión expiró. Inicia sesión otra vez.",
     pairing_link_required: "Pega el enlace de emparejamiento que muestra CraftCode.",
@@ -145,6 +155,7 @@ async function showAccountNavigation() {
   const data = await response.json().catch(() => ({}))
   if (!data.enabled) return
   if (accountNav) accountNav.hidden = false
+  if (chatsesionNav) chatsesionNav.hidden = false
   if (accountCTA) accountCTA.hidden = false
 }
 
@@ -165,7 +176,7 @@ async function openMachine(machine) {
     const result = await accountRequest(`/api/machines/${encodeURIComponent(machine.id)}/open`, { method: "POST" })
     location.assign(result.url)
   } catch (error) {
-    setAccountStatus(accountStatus, accountMessage(error.message), true)
+    setAccountStatus(currentStatus, accountMessage(error.message), true)
   }
 }
 
@@ -175,7 +186,7 @@ async function unlinkMachine(machine) {
     await accountRequest(`/api/machines/${encodeURIComponent(machine.id)}`, { method: "DELETE" })
     await loadAccount()
   } catch (error) {
-    setAccountStatus(accountStatus, accountMessage(error.message), true)
+    setAccountStatus(currentStatus, accountMessage(error.message), true)
   }
 }
 
@@ -197,17 +208,25 @@ async function loadConversation(machine, session, panel, button) {
     panel.hidden = false
     button.textContent = "Cerrar conversación"
   } catch (error) {
-    setAccountStatus(accountStatus, accountMessage(error.message), true)
+    setAccountStatus(currentStatus, accountMessage(error.message), true)
   } finally {
     button.removeAttribute("aria-busy")
     button.textContent = panel.hidden ? "Abrir conversación" : "Cerrar conversación"
   }
 }
 
-function renderMachines(machines) {
-  machineList.replaceChildren()
+function renderMachines(machines, target, showSessions) {
+  target.replaceChildren()
   if (!machines.length) {
-    machineList.append(element("p", "account-empty", "Aún no hay PCs vinculadas. Ejecuta `opencode pair --remote` en una PC y pega su enlace arriba."))
+    target.append(
+      element(
+        "p",
+        "account-empty",
+        showSessions
+          ? "Aún no hay sesiones. Vincula una PC desde Mi cuenta para empezar."
+          : "Aún no hay PCs vinculadas. Ejecuta `opencode pair --remote` en una PC y pega su enlace arriba.",
+      ),
+    )
     return
   }
 
@@ -223,12 +242,20 @@ function renderMachines(machines) {
     const open = element("button", "button button-primary", "Abrir CraftCode")
     open.type = "button"
     open.addEventListener("click", () => void openMachine(machine))
-    const remove = element("button", "button button-quiet", "Desvincular")
-    remove.type = "button"
-    remove.addEventListener("click", () => void unlinkMachine(machine))
-    actions.append(open, remove)
+    actions.append(open)
+    if (!showSessions) {
+      const remove = element("button", "button button-quiet", "Desvincular")
+      remove.type = "button"
+      remove.addEventListener("click", () => void unlinkMachine(machine))
+      actions.append(remove)
+    }
     header.append(identity, actions)
     card.append(header)
+
+    if (!showSessions) {
+      target.append(card)
+      continue
+    }
 
     const section = element("section", "machine-sessions")
     section.append(element("h5", "", `Sesiones · ${machine.sessions.length}`))
@@ -259,36 +286,39 @@ function renderMachines(machines) {
       section.append(list)
     }
     card.append(section)
-    machineList.append(card)
+    target.append(card)
   }
 }
 
 async function loadAccount() {
-  setAccountStatus(accountStatus, "Cargando PCs y sesiones…")
+  setAccountStatus(currentStatus, chatsesionPage ? "Cargando sesiones…" : "Cargando PCs vinculadas…")
+  const signedOut = chatsesionPage ? chatsesionSignedOut : accountSignedOut
+  const signedIn = chatsesionPage ? chatsesionSignedIn : accountSignedIn
   try {
     const availability = await accountRequest("/api/account/status", { cache: "no-store" })
     if (!availability.enabled) {
-      accountSignedOut.hidden = true
-      accountSignedIn.hidden = true
-      setAccountStatus(accountStatus, "El panel de cuentas aún no está configurado.", true)
+      signedOut.hidden = true
+      signedIn.hidden = true
+      setAccountStatus(currentStatus, "El panel de cuentas aún no está configurado.", true)
       return
     }
     const result = await accountRequest("/api/account", { cache: "no-store" })
     if (!result.user) {
-      accountSignedOut.hidden = false
-      accountSignedIn.hidden = true
+      signedOut.hidden = false
+      signedIn.hidden = true
       const failure = new URLSearchParams(location.search).get("error")
-      setAccountStatus(accountStatus, failure ? accountMessage(failure) : "", Boolean(failure))
-      if (failure) history.replaceState(null, "", "/account")
+      setAccountStatus(currentStatus, failure ? accountMessage(failure) : "", Boolean(failure))
+      if (failure) history.replaceState(null, "", location.pathname)
       return
     }
-    accountSignedOut.hidden = true
-    accountSignedIn.hidden = false
-    accountUserName.textContent = result.user.username
-    setAccountStatus(accountStatus, "")
-    renderMachines(result.machines)
+    signedOut.hidden = true
+    signedIn.hidden = false
+    const userName = chatsesionPage ? chatsesionUserName : accountUserName
+    userName.textContent = result.user.username
+    setAccountStatus(currentStatus, "")
+    renderMachines(result.machines, chatsesionPage ? chatsesionMachineList : machineList, chatsesionPage)
   } catch (error) {
-    setAccountStatus(accountStatus, accountMessage(error.message), true)
+    setAccountStatus(currentStatus, accountMessage(error.message), true)
   }
 }
 
@@ -317,22 +347,27 @@ machineForm?.addEventListener("submit", async (event) => {
   }
 })
 
-document.querySelector("#account-logout")?.addEventListener("click", async () => {
-  try {
-    await accountRequest("/api/account/logout", { method: "POST" })
-    await loadAccount()
-  } catch (error) {
-    setAccountStatus(accountStatus, accountMessage(error.message), true)
-  }
-})
+document.querySelectorAll("#account-logout, #chatsesion-logout").forEach((button) =>
+  button.addEventListener("click", async () => {
+    try {
+      await accountRequest("/api/account/logout", { method: "POST" })
+      await loadAccount()
+    } catch (error) {
+      setAccountStatus(currentStatus, accountMessage(error.message), true)
+    }
+  }),
+)
 
-document.querySelector("#account-refresh")?.addEventListener("click", () => void loadAccount())
+document.querySelectorAll("#account-refresh, #chatsesion-refresh").forEach((button) =>
+  button.addEventListener("click", () => void loadAccount()),
+)
 
-if (accountPage) {
+if (accountPage || chatsesionPage) {
+  const activeSection = chatsesionPage ? "chatsesion-page" : "account-page"
   document.querySelectorAll("#contenido > section").forEach((section) => {
-    section.hidden = section.id !== "account-page"
+    section.hidden = section.id !== activeSection
   })
-  document.title = "Mi cuenta · CraftCode"
+  document.title = chatsesionPage ? "Chats/Sesiones · CraftCode" : "Mi cuenta · CraftCode"
   void loadAccount()
 }
 

@@ -47,6 +47,8 @@ export function createAccountService(env = process.env) {
       key &&
       env.DISCORD_CLIENT_ID &&
       env.DISCORD_CLIENT_SECRET &&
+      env.DISCORD_GUILD_ID &&
+      env.DISCORD_VERIFIED_ROLE_ID &&
       redirectURI &&
       URL.canParse(redirectURI),
   )
@@ -67,6 +69,8 @@ export function createAccountService(env = process.env) {
     redirectURI,
     clientID: env.DISCORD_CLIENT_ID,
     clientSecret: env.DISCORD_CLIENT_SECRET,
+    guildID: env.DISCORD_GUILD_ID,
+    verifiedRoleID: env.DISCORD_VERIFIED_ROLE_ID,
     key,
     secure: baseURL.protocol === "https:",
   }
@@ -101,7 +105,7 @@ export function createAccountService(env = process.env) {
       if (!(await ready)) return json(503, { error: "account_database_unavailable" })
 
       try {
-        if (route === "GET /account/login") return startLogin(config)
+        if (route === "GET /account/login") return startLogin(config, input.url)
         if (route === "GET /account/callback") return await finishLogin(input, config, pool)
         if (route === "GET /" && input.url.searchParams.has("code") && input.headers.cookie?.includes(`${STATE_COOKIE}=`))
           return await finishLogin(input, config, pool)
@@ -123,6 +127,10 @@ export function createAccountService(env = process.env) {
       }
     },
   }
+}
+
+export function hasVerifiedRole(member, roleID) {
+  return Array.isArray(member?.roles) && member.roles.includes(roleID)
 }
 
 export function parsePairingLink(value) {
@@ -148,46 +156,62 @@ export function decryptSecret(value, key) {
   return Buffer.concat([decipher.update(Buffer.from(value.ciphertext, "base64url")), decipher.final()]).toString("utf8")
 }
 
-function startLogin(config) {
+function startLogin(config, url) {
   const state = randomBytes(32).toString("base64url")
   const verifier = randomBytes(32).toString("base64url")
+  const next = url.searchParams.get("next") === "/chatsesion" ? "chatsesion" : "account"
   const challenge = createHash("sha256").update(verifier).digest("base64url")
   const authorize = new URL("https://discord.com/oauth2/authorize")
   authorize.search = new URLSearchParams({
     client_id: config.clientID,
     redirect_uri: config.redirectURI,
     response_type: "code",
-    scope: "identify",
+    scope: "identify guilds.members.read",
     state,
     code_challenge: challenge,
     code_challenge_method: "S256",
   })
   return redirect(authorize.href, {
-    "set-cookie": cookie(STATE_COOKIE, `${state}.${verifier}`, config, { maxAge: 600 }),
+    "set-cookie": cookie(STATE_COOKIE, `${state}.${verifier}.${next}`, config, { maxAge: 600 }),
   })
 }
 
 async function finishLogin(input, config, pool) {
   const stateCookie = readCookie(input.headers.cookie, STATE_COOKIE)
   const state = input.url.searchParams.get("state") ?? ""
-  const [expected, verifier] = stateCookie.split(".")
+  const [expected, verifier, next] = stateCookie.split(".")
+  const destination = next === "chatsesion" ? "/chatsesion" : "/account"
   const clearState = expiredCookie(STATE_COOKIE, config)
   if (!expected || !verifier || !sameSecret(state, expected))
-    return redirect("/account?error=login_expired", { "set-cookie": clearState })
+    return redirect(`${destination}?error=login_expired`, { "set-cookie": clearState })
 
   const code = input.url.searchParams.get("code")
-  if (!code) return redirect("/account?error=login_cancelled", { "set-cookie": clearState })
+  if (!code) return redirect(`${destination}?error=login_cancelled`, { "set-cookie": clearState })
 
   const tokens = await discordToken(code, verifier, config)
-  if (!tokens?.access_token) return redirect("/account?error=login_failed", { "set-cookie": clearState })
+  if (!tokens?.access_token) return redirect(`${destination}?error=login_failed`, { "set-cookie": clearState })
   const response = await fetch("https://discord.com/api/users/@me", {
     headers: { authorization: `Bearer ${tokens.access_token}` },
     signal: AbortSignal.timeout(10_000),
   })
-  if (!response.ok) return redirect("/account?error=login_failed", { "set-cookie": clearState })
+  if (!response.ok) return redirect(`${destination}?error=login_failed`, { "set-cookie": clearState })
   const user = await response.json()
   if (typeof user.id !== "string" || typeof user.username !== "string")
-    return redirect("/account?error=login_failed", { "set-cookie": clearState })
+    return redirect(`${destination}?error=login_failed`, { "set-cookie": clearState })
+
+  const memberResponse = await fetch(`https://discord.com/api/users/@me/guilds/${config.guildID}/member`, {
+    headers: { authorization: `Bearer ${tokens.access_token}` },
+    signal: AbortSignal.timeout(10_000),
+  }).catch(() => null)
+  if (!memberResponse)
+    return redirect(`${destination}?error=discord_verification_unavailable`, { "set-cookie": clearState })
+  if (!memberResponse.ok)
+    return redirect(`${destination}?error=discord_verification_required`, { "set-cookie": clearState })
+  const member = await memberResponse.json().catch(() => null)
+  if (!member)
+    return redirect(`${destination}?error=discord_verification_unavailable`, { "set-cookie": clearState })
+  if (!hasVerifiedRole(member, config.verifiedRoleID))
+    return redirect(`${destination}?error=discord_verification_required`, { "set-cookie": clearState })
 
   await pool.query(
     `INSERT INTO craftcode_account_users (discord_id, username, avatar)
@@ -203,7 +227,7 @@ async function finishLogin(input, config, pool) {
     [hash(session), user.id],
   )
 
-  return redirect("/account", {
+  return redirect(destination, {
     "set-cookie": [
       clearState,
       cookie(SESSION_COOKIE, session, config, { maxAge: SESSION_AGE }),

@@ -206,6 +206,8 @@ h3 { font-size: 19px; font-weight: 650; letter-spacing: -0.025em; line-height: 1
 .account-form input::placeholder { color: var(--faint); }
 .account-form .account-security-note { padding-top: 4px; color: var(--faint); font-size: 12px; }
 .account-machines-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.account-machines-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.account-machines-actions .button { min-height: 38px; padding: 8px 12px; font-size: 12px; }
 .account-machines { display: grid; gap: 16px; }
 .machine-card { padding: 0; overflow: hidden; }
 .machine-card-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
@@ -257,7 +259,8 @@ h3 { font-size: 19px; font-weight: 650; letter-spacing: -0.025em; line-height: 1
   .feature-card { min-height: auto; }
   .account-user, .machine-card-header, .machine-session { align-items: stretch; flex-direction: column; }
   .account-user .button, .machine-card-actions .button, .machine-session .button { width: 100%; }
-  .machine-card-actions { width: 100%; }
+  .machine-card-actions, .account-machines-actions { width: 100%; flex-direction: column; }
+  .account-machines-actions .button { width: 100%; }
   .account-machines-heading { align-items: center; }
   .download-card { padding: 28px 24px; }
   .download-mark { display: none; }

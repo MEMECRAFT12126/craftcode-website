@@ -29,6 +29,7 @@
         <a href="/#como-funciona">Cómo funciona</a>
         <a href="/#mobile">Conectar</a>
         <a id="account-nav" href="/account" hidden>Mi cuenta</a>
+        <a id="chatsesion-nav" href="/chatsesion" hidden>Chats/Sesiones</a>
         <a href="/#descargar">Descargar</a>
         <a href="#faq">Preguntas</a>
         <a href="https://discord.gg/sSuHU6wWQ7" target="_blank" rel="noopener noreferrer">Discord</a>
@@ -40,14 +41,14 @@
     <main id="contenido">
       <section class="section-shell section account-section" id="account-page" hidden>
         <div class="section-heading">
-          <p class="eyebrow">Tu espacio CraftCode</p>
-          <h2>Conecta tus PCs y sesiones.</h2>
-          <p>Inicia sesión con Discord, vincula una PC y consulta sus sesiones desde la web.</p>
+          <p class="eyebrow">Tu cuenta CraftCode</p>
+          <h2>Administra tus PCs.</h2>
+          <p>Inicia sesión con tu Discord verificado y vincula los equipos donde ejecutas CraftCode.</p>
         </div>
         <p id="account-status" class="account-status" role="status" aria-live="polite">Comprobando la cuenta…</p>
         <div id="account-signed-out" class="account-card" hidden>
           <h3>Inicia sesión para continuar</h3>
-          <p>Usaremos Discord para identificar tu cuenta de CraftCode.</p>
+          <p>Debes pertenecer al Discord oficial de CraftCode y tener el rol Verificado asignado por el bot.</p>
           <a class="button button-primary" href="/account/login">Continuar con Discord <span aria-hidden="true">↗</span></a>
         </div>
         <div id="account-signed-in" hidden>
@@ -68,10 +69,38 @@
             <p class="account-security-note">El acceso de la PC se guarda cifrado para que puedas ver sus sesiones desde otros navegadores. Puedes desvincularla cuando quieras; el pase emitido a la PC vence en 30 días.</p>
           </form>
           <div class="account-machines-heading">
-            <div><p class="eyebrow">Tus equipos</p><h3>PCs y sesiones</h3></div>
-            <button id="account-refresh" class="button button-quiet" type="button">Actualizar</button>
+            <div><p class="eyebrow">Tus equipos</p><h3>PCs vinculadas</h3></div>
+            <div class="account-machines-actions">
+              <a class="button button-quiet" href="/chatsesion">Chats/Sesiones</a>
+              <button id="account-refresh" class="button button-quiet" type="button">Actualizar</button>
+            </div>
           </div>
           <div id="machine-list" class="account-machines"></div>
+        </div>
+      </section>
+
+      <section class="section-shell section account-section chatsesion-section" id="chatsesion-page" hidden>
+        <div class="section-heading">
+          <p class="eyebrow">Tu espacio CraftCode</p>
+          <h2>Chats y sesiones.</h2>
+          <p>Revisa las sesiones de todas tus PCs y abre una conversación para continuar desde CraftCode.</p>
+        </div>
+        <p id="chatsesion-status" class="account-status" role="status" aria-live="polite">Comprobando la cuenta…</p>
+        <div id="chatsesion-signed-out" class="account-card" hidden>
+          <h3>Inicia sesión con Discord</h3>
+          <p>Solo las cuentas con el rol Verificado del Discord de CraftCode pueden consultar sus sesiones.</p>
+          <a class="button button-primary" href="/account/login?next=/chatsesion">Continuar con Discord <span aria-hidden="true">↗</span></a>
+        </div>
+        <div id="chatsesion-signed-in" hidden>
+          <div class="account-user account-card">
+            <div><p class="eyebrow">Sesiones de</p><h3 id="chatsesion-user-name"></h3></div>
+            <div class="account-machines-actions">
+              <a class="button button-quiet" href="/account">Vincular o administrar PCs</a>
+              <button id="chatsesion-refresh" class="button button-quiet" type="button">Actualizar sesiones</button>
+              <button id="chatsesion-logout" class="button button-quiet" type="button">Cerrar sesión</button>
+            </div>
+          </div>
+          <div id="chatsesion-machine-list" class="account-machines"></div>
         </div>
       </section>
 

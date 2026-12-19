@@ -105,12 +105,19 @@ El script descarga esos assets durante el build. Si no hay URL ni binario local,
 
 ## Cuenta CraftCode y PCs vinculadas
 
-El panel `/account` usa el mismo OAuth de Discord que el sitio y PostgreSQL para guardar la cuenta, sesiones y vínculos de PC. En Render configura estas variables privadas en el servicio web:
+El panel `/account` administra las PCs vinculadas; `/chatsesion` reúne sus sesiones y conversaciones para consultarlas desde el móvil. Ambos requieren PostgreSQL y el inicio de sesión de Discord; solo se admite a miembros del servidor oficial que tengan el rol Verificado asignado por el bot. En Render configura:
 
 ```text
 DATABASE_URL=<URL de tu PostgreSQL existente>
 MACHINE_TOKEN_ENCRYPTION_KEY=<64 caracteres hexadecimales aleatorios>
+DISCORD_CLIENT_ID=<ID de la aplicación OAuth de Discord>
+DISCORD_CLIENT_SECRET=<secreto de la aplicación OAuth de Discord>
+DISCORD_GUILD_ID=<ID del servidor oficial de CraftCode>
+DISCORD_VERIFIED_ROLE_ID=<ID del rol Verificado asignado por el bot>
+DISCORD_REDIRECT_URI=https://craftcode-website.onrender.com/
 ```
+
+En Discord Developer Portal, autoriza exactamente esa URL de callback y permite el scope OAuth `guilds.members.read`, necesario para comprobar el rol. El ID del servidor y el ID del rol deben corresponder al bot de verificación de CraftCode.
 
 Genera la clave localmente, sin publicarla ni enviarla por chat:
 

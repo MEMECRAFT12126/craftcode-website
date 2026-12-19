@@ -822,7 +822,9 @@ async function handleAdminCallback(code, response) {
     return
   }
 
-  const file = await serveStatic(url.pathname === "/" || url.pathname === "/account" ? "/index.html" : url.pathname)
+  const file = await serveStatic(
+    url.pathname === "/" || url.pathname === "/account" || url.pathname === "/chatsesion" ? "/index.html" : url.pathname,
+  )
   if (file) {
     response.writeHead(file.status, file.headers)
     response.end(file.body)
