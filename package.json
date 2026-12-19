@@ -7,9 +7,13 @@
   "scripts": {
     "dev": "vite",
     "build": "node scripts/prepare-download.mjs && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test"
   },
   "devDependencies": {
     "vite": "^8.2.4"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
   }
 }

@@ -25,17 +25,56 @@
         <span></span><span></span><span></span>
       </button>
       <nav id="main-nav" aria-label="Navegación principal">
-        <a href="#caracteristicas">Características</a>
-        <a href="#como-funciona">Cómo funciona</a>
-        <a href="#mobile">Conectar</a>
-        <a href="#descargar">Descargar</a>
+        <a href="/#caracteristicas">Características</a>
+        <a href="/#como-funciona">Cómo funciona</a>
+        <a href="/#mobile">Conectar</a>
+        <a id="account-nav" href="/account" hidden>Mi cuenta</a>
+        <a href="/#descargar">Descargar</a>
         <a href="#faq">Preguntas</a>
         <a href="https://discord.gg/sSuHU6wWQ7" target="_blank" rel="noopener noreferrer">Discord</a>
       </nav>
-      <a class="header-cta" href="#descargar">Descargar <span aria-hidden="true">↗</span></a>
+      <a id="account-cta" class="header-cta" href="/account" hidden>Mi cuenta <span aria-hidden="true">↗</span></a>
+      <a class="header-cta" href="/#descargar">Descargar <span aria-hidden="true">↗</span></a>
     </header>
 
     <main id="contenido">
+      <section class="section-shell section account-section" id="account-page" hidden>
+        <div class="section-heading">
+          <p class="eyebrow">Tu espacio CraftCode</p>
+          <h2>Conecta tus PCs y sesiones.</h2>
+          <p>Inicia sesión con Discord, vincula una PC y consulta sus sesiones desde la web.</p>
+        </div>
+        <p id="account-status" class="account-status" role="status" aria-live="polite">Comprobando la cuenta…</p>
+        <div id="account-signed-out" class="account-card" hidden>
+          <h3>Inicia sesión para continuar</h3>
+          <p>Usaremos Discord para identificar tu cuenta de CraftCode.</p>
+          <a class="button button-primary" href="/account/login">Continuar con Discord <span aria-hidden="true">↗</span></a>
+        </div>
+        <div id="account-signed-in" hidden>
+          <div class="account-user account-card">
+            <div>
+              <p class="eyebrow">Sesión iniciada</p>
+              <h3 id="account-user-name"></h3>
+            </div>
+            <button id="account-logout" class="button button-quiet" type="button">Cerrar sesión</button>
+          </div>
+          <form id="machine-form" class="account-card account-form">
+            <h3>Vincular una PC</h3>
+            <p>En la PC ejecuta <code>opencode pair --remote</code> y pega aquí el enlace HTTPS que imprime la terminal. El enlace de emparejamiento es de un solo uso y caduca en 5 minutos.</p>
+            <label for="machine-link">Enlace de emparejamiento</label>
+            <input id="machine-link" name="link" type="url" inputmode="url" autocomplete="url" placeholder="https://…/auth/connect/…" required />
+            <button class="button button-primary" type="submit">Vincular PC</button>
+            <p id="machine-form-status" class="account-status" role="status" aria-live="polite"></p>
+            <p class="account-security-note">El acceso de la PC se guarda cifrado para que puedas ver sus sesiones desde otros navegadores. Puedes desvincularla cuando quieras; el pase emitido a la PC vence en 30 días.</p>
+          </form>
+          <div class="account-machines-heading">
+            <div><p class="eyebrow">Tus equipos</p><h3>PCs y sesiones</h3></div>
+            <button id="account-refresh" class="button button-quiet" type="button">Actualizar</button>
+          </div>
+          <div id="machine-list" class="account-machines"></div>
+        </div>
+      </section>
+
       <section class="hero section-shell">
         <div class="hero-copy">
           <p class="eyebrow"><span class="status-dot"></span> Disponible · Windows x64</p>

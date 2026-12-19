@@ -103,9 +103,28 @@ El script descarga esos assets durante el build. Si no hay URL ni binario local,
 
 > El instalador ocupa unos 263 MB y el portable unos 336 MB. GitHub no admite archivos normales de más de 100 MB por archivo; usa GitHub Releases, un bucket externo o Git LFS. No metas los binarios directamente en una rama normal del repositorio.
 
+## Cuenta CraftCode y PCs vinculadas
+
+El panel `/account` usa el mismo OAuth de Discord que el sitio y PostgreSQL para guardar la cuenta, sesiones y vínculos de PC. En Render configura estas variables privadas en el servicio web:
+
+```text
+DATABASE_URL=<URL de tu PostgreSQL existente>
+MACHINE_TOKEN_ENCRYPTION_KEY=<64 caracteres hexadecimales aleatorios>
+```
+
+Genera la clave localmente, sin publicarla ni enviarla por chat:
+
+```powershell
+node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+```
+
+Conserva una copia segura de `MACHINE_TOKEN_ENCRYPTION_KEY`: perderla impide descifrar los vínculos guardados y habrá que emparejar de nuevo cada PC. No la rotes mientras haya vínculos activos. El callback de Discord sigue usando `DISCORD_REDIRECT_URI` (la URL raíz ya configurada para la verificación); debe seguir autorizado en Discord Developer Portal. La base de datos crea las tablas de cuenta al iniciar el servicio.
+
+Para probarlo, inicia sesión en `/account`, ejecuta `opencode pair --remote` en una PC y pega el enlace HTTPS de un solo uso. La web consume ese enlace y guarda el token de acceso cifrado; al desvincular una PC, la web borra su copia. La PC debe permanecer encendida y el gateway conectado para que aparezcan sus sesiones.
+
 ## Personalización
 
 - Edita `index.html` para cambiar textos y secciones.
 - Edita `src/style.css` para ajustar colores y diseño.
 - Cambia `public/brand.svg` para sustituir el icono.
-- No requiere backend, credenciales, cookies ni servicios externos para renderizar la página.
+- La landing se puede servir estáticamente, pero el inicio de sesión y el panel `/account` requieren el backend Node, Discord OAuth y PostgreSQL.

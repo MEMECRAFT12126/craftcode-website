@@ -8,6 +8,14 @@ services:
     envVars:
       - key: NODE_VERSION
         value: 24.20.0
+      - key: PUBLIC_BASE_URL
+        value: "https://craftcode-website.onrender.com"
+      # Existing PostgreSQL database and a 32-byte key (64 hex chars) for AES-256-GCM machine credentials.
+      # Generate the key locally with: node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+      - key: DATABASE_URL
+        sync: false
+      - key: MACHINE_TOKEN_ENCRYPTION_KEY
+        sync: false
       - key: CRAFTCODE_DOWNLOAD_URL
         value: ""
       - key: CRAFTCODE_PORTABLE_URL

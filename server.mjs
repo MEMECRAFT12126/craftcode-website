@@ -2,14 +2,15 @@
 //
 // Discord sends users back to `/` with `?code=...&state=...`. This process exchanges the
 // code for a token, reads the account id and grants the "Verificado" role, so a single
-// "authorize" click is the whole verification. Everything runs without extra dependencies
-// so Render can start it with `node server.mjs`.
+// "authorize" click is the whole verification. The account panel uses PostgreSQL; Render
+// starts this server with `node server.mjs`.
 
 import { createServer } from "node:http"
 import { readFile, stat } from "node:fs/promises"
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { createAccountService } from "./account.mjs"
 
 const here = fileURLToPath(new URL(".", import.meta.url))
 const dist = path.join(here, "dist")
@@ -603,8 +604,35 @@ async function serveStatic(pathname) {
   }
 }
 
+const account = createAccountService()
+
+async function readJsonBody(request) {
+  const chunks = []
+  let length = 0
+  for await (const chunk of request) {
+    length += chunk.length
+    if (length > 8_192) return undefined
+    chunks.push(chunk)
+  }
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}")
+  } catch {
+    return undefined
+  }
+}
+
 const server = createServer(async (request, response) => {
   const url = new URL(request.url ?? "/", "http://localhost")
+  const body =
+    request.method === "POST" && (url.pathname === "/api/machines/link" || url.pathname.startsWith("/api/machines/"))
+      ? await readJsonBody(request)
+      : undefined
+  const accountResponse = await account.handle({ method: request.method ?? "GET", url, headers: request.headers, body })
+  if (accountResponse) {
+    response.writeHead(accountResponse.status, accountResponse.headers)
+    response.end(accountResponse.body)
+    return
+  }
 
   if (url.pathname === "/admin/logout") {
     response.writeHead(302, { "set-cookie": `${ADMIN_COOKIE}=; HttpOnly; Max-Age=0`, location: "/admin" })
@@ -794,7 +822,7 @@ async function handleAdminCallback(code, response) {
     return
   }
 
-  const file = await serveStatic(url.pathname === "/" ? "/index.html" : url.pathname)
+  const file = await serveStatic(url.pathname === "/" || url.pathname === "/account" ? "/index.html" : url.pathname)
   if (file) {
     response.writeHead(file.status, file.headers)
     response.end(file.body)
